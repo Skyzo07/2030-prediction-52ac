@@ -7,7 +7,8 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 160
+    # Gate: one wholesome line, 1-160 characters, not only whitespace.
+    assert 1 <= len(LINE) <= 160 and LINE.strip() == LINE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
